@@ -29,16 +29,16 @@
 
 | 항목 | 상태 | 이유 |
 |---|---|---|
-| 새 VPC 생성 | 완료 | VPC를 사용함 |
-| 새 Public Subnet 생성 | 완료 | VPC의 Subnet을 사용함 |
-| IAM (Identity and Access Management) 최소 권한 | 완료 | `IAM (Identity and Access Management)`을 사용함 |
+| 새 VPC 생성 | 완료 | `vpc-0ae6815f4b5cce334` 생성 |
+| 새 Public Subnet 생성 | 완료 | `subnet-0fa055858cc1bca9b` 생성 |
+| IAM (Identity and Access Management) 최소 권한 | 완료 | `PortfolioDeployRole` 사용 |
 | 아키텍처 다이어그램 파일 | 완료 | `docs/architecture.png` 생성 완료 |
 | 트러블슈팅 보고서 파일 | 완료 | `docs/troubleshooting.md` 생성 완료 |
 | 자원 정리 체크리스트 파일 | 완료 | `docs/cleanup-checklist.md` 생성 완료 |
-| 실제 자원 정리 | 아직 실행하지 않음 | 제출 화면을 보존하기 위해 EC2와 Docker를 유지 중임 |
-| CloudTrail 증빙 | 확인 | 생성·변경·삭제 이벤트를 저장 |
+| 실제 자원 정리 | 최종 배포 후 실행 필요 | 현재 최종 EC2와 Docker는 증빙을 위해 실행 중임 |
+| CloudTrail 증빙 | 완료 | `evidence/cloudtrail-portfolio-deploy-role.txt` |
 
-따라서 문서 제출물은 완성했지만, 새 VPC (Virtual Private Cloud)·새 Subnet·최소 권한 IAM (Identity and Access Management) 같은 원래의 엄격한 인프라 조건은 실제로 기존 자원을 사용했기 때문에 미충족입니다. 자원 정리는 제출 화면을 보존한 뒤 실행해야 합니다.
+따라서 새 VPC (Virtual Private Cloud)·새 Subnet·최소 권한 IAM (Identity and Access Management)·CloudTrail 증빙 조건은 최종 재실행으로 충족했습니다. 최종 제출 화면을 모두 저장한 뒤에는 EC2와 관련 리소스를 정리해야 합니다.
 
 ## 2. 최종 배포 구조
 
@@ -776,6 +776,21 @@ EC2 (Elastic Compute Cloud) 종료 후 다음 상태를 확인했습니다.
 AWS Billing 화면에서는 월간 누계 비용 `US$0.11`이 표시되었습니다. 이 금액은 EC2를 종료하기 전에 사용한 시간에 이미 발생한 비용입니다. 종료 후에도 과거 사용 비용이 사라지지는 않으므로, 금액이 0이 아닌 것이 리소스 정리 실패를 의미하지는 않습니다.
 
 ![정리 후 Billing 및 리소스 목록 증빙](evidence/billing-after-cleanup.png)
+
+### CloudTrail 생성 이력 증빙
+
+CloudTrail (AWS CloudTrail) 조회 결과, 다음 최종 인프라 생성 이벤트의 `userIdentity.arn`에 모두 `assumed-role/PortfolioDeployRole/portfolio-deploy`가 표시되었습니다.
+
+- `CreateVpc`
+- `CreateSubnet`
+- `CreateInternetGateway`
+- `AttachInternetGateway`
+- `CreateRouteTable`
+- `CreateRoute`
+- `CreateSecurityGroup`
+- `RunInstances`
+
+상세 텍스트 결과는 [evidence/cloudtrail-portfolio-deploy-role.txt](evidence/cloudtrail-portfolio-deploy-role.txt)에 보관했습니다.
 
 ## 12. 트러블슈팅 기록
 

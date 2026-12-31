@@ -1,0 +1,13 @@
+CloudTrail verification for final 3-2 deployment
+Region: ap-northeast-2
+Role: arn:aws:sts::594069950341:assumed-role/PortfolioDeployRole/portfolio-deploy
+
+2026-12-31T04:57:37Z    CreateVpc                 PortfolioDeployRole    ap-northeast-2
+2026-12-31T04:58:59Z    CreateSubnet              PortfolioDeployRole    ap-northeast-2
+2026-12-31T05:00:19Z    CreateInternetGateway     PortfolioDeployRole    ap-northeast-2
+2026-12-31T05:00:53Z    AttachInternetGateway     PortfolioDeployRole    ap-northeast-2
+2026-12-31T05:01:51Z    CreateRouteTable          PortfolioDeployRole    ap-northeast-2
+2026-12-31T05:02:08Z    CreateRoute               PortfolioDeployRole    ap-northeast-2
+2026-12-31T05:02:32Z    CreateRoute               PortfolioDeployRole    ap-northeast-2
+2026-12-31T05:04:34Z    CreateSecurityGroup       PortfolioDeployRole    ap-northeast-2
+2026-12-31T05:07:36Z    RunInstances              PortfolioDeployRole    ap-northeast-2
