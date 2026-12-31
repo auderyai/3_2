@@ -741,6 +741,27 @@ Location: https://3-38-190-53.nip.io/
 - 포트폴리오의 Home, About, Skills, Projects, Contact 영역
 - HTTPS 상태에서 정적 이미지·CSS·JavaScript가 정상 표시되는 화면
 
+### 최종 재실행 결과: 최소 권한 Role과 새 네트워크
+
+처음의 기본 VPC 실습을 종료한 뒤, 과제 조건에 맞추어 `PortfolioDeployRole`로 새 네트워크와 EC2를 다시 만들었습니다. 아래 값이 최종 재실행 환경입니다.
+
+| 항목 | 최종 값 |
+|---|---|
+| IAM Role | `PortfolioDeployRole` |
+| VPC | `vpc-0ae6815f4b5cce334` / `10.20.0.0/16` |
+| Public Subnet | `subnet-0fa055858cc1bca9b` / `10.20.1.0/24` / `ap-northeast-2a` |
+| Internet Gateway | `igw-0d79c4027e23bfbbf` |
+| Route Table | `rtb-07f3fd63404545fc0` |
+| Security Group | `sg-01d1e217a676cd129` |
+| EC2 | `i-005c0615128069ad2` |
+| Public IP | `54.180.151.226` |
+| Domain | `54-180-151-226.nip.io` |
+| Docker image | `nginx:alpine` |
+
+최종 외부 검증 결과는 `https://54-180-151-226.nip.io/health`에서 `200 OK`와 `OK`였습니다. HTTP 요청은 HTTPS로 `301 Moved Permanently` 리다이렉트되었습니다.
+
+![최종 HTTPS 포트폴리오 브라우저 증빙](evidence/https-home-v2.png)
+
 ### 정리 후 리소스 및 Billing 증빙
 
 EC2 (Elastic Compute Cloud) 종료 후 다음 상태를 확인했습니다.
@@ -881,8 +902,8 @@ HTTPS 200 → 정상 포트폴리오
 ### 기술 요구사항
 
 - [x] 서울 리전 사용
-- [ ] 새 VPC 생성 — 기존 기본 VPC 사용
-- [ ] 새 Public Subnet 생성 — 기존 기본 Subnet 사용
+- [x] 새 VPC 생성 — `vpc-0ae6815f4b5cce334`
+- [x] 새 Public Subnet 생성 — `subnet-0fa055858cc1bca9b`
 - [x] Internet Gateway 연결 확인
 - [x] `0.0.0.0/0 → Internet Gateway` 확인
 - [x] Public IP가 있는 EC2
@@ -892,7 +913,7 @@ HTTPS 200 → 정상 포트폴리오
 - [x] 외부 HTTP/HTTPS 접속
 - [x] HTTP 80 공개
 - [x] SSH 22 제한
-- [ ] IAM (Identity and Access Management) 최소 권한 Role 사용 — `AccountFullAccessRole` 사용
+- [x] IAM (Identity and Access Management) 최소 권한 Role 사용 — `PortfolioDeployRole`
 
 ### 보너스
 
@@ -942,7 +963,7 @@ aws ec2 wait instance-terminated \
 
 ## 15. 최종 평가
 
-이번 작업은 “웹페이지를 EC2에 올리고 인터넷에서 접속”하는 핵심 목표와 Docker·HTTPS 보너스를 성공했습니다. 공식 문서 파일, 브라우저 증빙, 정리 후 Billing 증빙도 생성했습니다. 다만 과제 원문을 엄격하게 평가하면 기존 기본 VPC·Subnet 사용과 최소 권한 IAM 미충족은 남아 있습니다.
+이번 작업은 “웹페이지를 EC2에 올리고 인터넷에서 접속”하는 핵심 목표와 Docker·HTTPS 보너스를 성공했습니다. 최초 기본 VPC 실습의 문제를 해결하기 위해 최소 권한 Role로 새 VPC·새 Public Subnet·EC2를 다시 생성했고, 최종 HTTPS 브라우저 증빙도 추가했습니다.
 
 따라서 현재 판정은 다음과 같습니다.
 
@@ -953,5 +974,5 @@ Docker 보너스:        완료
 HTTPS 보너스:         완료
 공식 문서 제출물:    완료
 자원 정리 증빙:       완료
-과제 전체 엄격 준수:  일부 조건 미충족
+과제 전체 엄격 준수:  기술 요구사항 완료, 최종 정리 전
 ```
