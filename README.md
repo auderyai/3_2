@@ -35,10 +35,10 @@
 | 아키텍처 다이어그램 파일 | 완료 | `docs/architecture.png` 생성 완료 |
 | 트러블슈팅 보고서 파일 | 완료 | `docs/troubleshooting.md` 생성 완료 |
 | 자원 정리 체크리스트 파일 | 완료 | `docs/cleanup-checklist.md` 생성 완료 |
-| 실제 자원 정리 | 최종 배포 후 실행 필요 | 현재 최종 EC2와 Docker는 증빙을 위해 실행 중임 |
+| 실제 자원 정리 | 완료 | 최종 EC2·네트워크·IAM 리소스 삭제 및 조회 확인 |
 | CloudTrail 증빙 | 완료 | `evidence/cloudtrail-portfolio-deploy-role.txt` |
 
-따라서 새 VPC (Virtual Private Cloud)·새 Subnet·최소 권한 IAM (Identity and Access Management)·CloudTrail 증빙 조건은 최종 재실행으로 충족했습니다. 최종 제출 화면을 모두 저장한 뒤에는 EC2와 관련 리소스를 정리해야 합니다.
+따라서 새 VPC (Virtual Private Cloud)·새 Subnet·최소 권한 IAM (Identity and Access Management)·CloudTrail 증빙 조건을 최종 재실행으로 충족했고, 이후 실제 AWS 리소스 정리까지 완료했습니다.
 
 ## 2. 최종 배포 구조
 
@@ -777,6 +777,8 @@ AWS Billing 화면에서는 월간 누계 비용 `US$0.11`이 표시되었습니
 
 ![정리 후 Billing 및 리소스 목록 증빙](evidence/billing-after-cleanup.png)
 
+최종 정리 명령의 조회 결과도 [evidence/cleanup-final-resource-list.txt](evidence/cleanup-final-resource-list.txt)에 보관했습니다. 실행 중인 EC2, 사용 중이거나 남아 있는 EBS (Elastic Block Store) 볼륨, NAT Gateway (Network Address Translation Gateway), Elastic IP (Elastic IP address)가 모두 조회되지 않았습니다.
+
 ### CloudTrail 생성 이력 증빙
 
 CloudTrail (AWS CloudTrail) 조회 결과, 다음 최종 인프라 생성 이벤트의 `userIdentity.arn`에 모두 `assumed-role/PortfolioDeployRole/portfolio-deploy`가 표시되었습니다.
@@ -941,9 +943,9 @@ HTTPS 200 → 정상 포트폴리오
 - [x] HTTPS 외부 접속
 - [x] HTTP→HTTPS 리다이렉트
 
-## 14. 완료한 자원 정리와 남은 확인 사항
+## 14. 완료한 자원 정리
 
-EC2 종료와 리소스 목록 확인은 완료했습니다. 정리 명령은 다음과 같으며, 이미 실행한 결과는 위의 증빙 사진에 기록했습니다.
+EC2 종료, 네트워크 리소스 삭제, Key Pair 삭제, IAM Role과 정책 삭제, 최종 리소스 목록 확인을 모두 완료했습니다. 정리 명령은 다음과 같으며, 실행 결과는 위의 증빙 파일에 기록했습니다.
 
 ```bash
 sudo docker rm -f portfolio-3-2
@@ -974,11 +976,11 @@ aws ec2 wait instance-terminated \
 - 실수로 만든 NAT Gateway나 Load Balancer가 없는지
 - Billing Dashboard에 남은 과금 항목이 없는지
 
-주의: 위 명령은 실제 AWS 자원을 종료하거나 삭제할 수 있으므로, 다음 실습에서 실행할 때는 증빙을 먼저 저장해야 합니다.
+주의: 위 명령은 실제 AWS 자원을 종료하거나 삭제합니다. 이번 작업에서는 증빙을 저장한 뒤 실행했습니다.
 
 ## 15. 최종 평가
 
-이번 작업은 “웹페이지를 EC2에 올리고 인터넷에서 접속”하는 핵심 목표와 Docker·HTTPS 보너스를 성공했습니다. 최초 기본 VPC 실습의 문제를 해결하기 위해 최소 권한 Role로 새 VPC·새 Public Subnet·EC2를 다시 생성했고, 최종 HTTPS 브라우저 증빙도 추가했습니다.
+이번 작업은 “웹페이지를 EC2에 올리고 인터넷에서 접속”하는 핵심 목표와 Docker·HTTPS 보너스를 성공했습니다. 최소 권한 Role로 새 VPC·새 Public Subnet·EC2를 생성하고 검증한 뒤, CloudTrail 증빙과 실제 자원 정리까지 완료했습니다.
 
 따라서 현재 판정은 다음과 같습니다.
 
@@ -989,5 +991,5 @@ Docker 보너스:        완료
 HTTPS 보너스:         완료
 공식 문서 제출물:    완료
 자원 정리 증빙:       완료
-과제 전체 엄격 준수:  기술 요구사항 완료, 최종 정리 전
+과제 전체 엄격 준수:  완료
 ```

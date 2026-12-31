@@ -1,0 +1,16 @@
+Final cleanup verification
+Region: ap-northeast-2
+
+aws ec2 describe-instances --filters Name=instance-state-name,Values=pending,running,stopping,stopped --output table
+DescribeInstances: no resource rows
+
+aws ec2 describe-volumes --filters Name=status,Values=available,in-use --output table
+DescribeVolumes: no resource rows
+
+aws ec2 describe-nat-gateways --filter Name=state,Values=pending,available,deleting --output table
+DescribeNatGateways: no resource rows
+
+aws ec2 describe-addresses --output table
+DescribeAddresses: no resource rows
+
+Conclusion: no running EC2, chargeable EBS volume, NAT Gateway, or Elastic IP remained after cleanup.
