@@ -741,6 +741,21 @@ Location: https://3-38-190-53.nip.io/
 - 포트폴리오의 Home, About, Skills, Projects, Contact 영역
 - HTTPS 상태에서 정적 이미지·CSS·JavaScript가 정상 표시되는 화면
 
+### 정리 후 리소스 및 Billing 증빙
+
+EC2 (Elastic Compute Cloud) 종료 후 다음 상태를 확인했습니다.
+
+- EC2 인스턴스 `i-011f15cf41d9a3d37`: `terminated`
+- 실행 중인 EC2: 없음
+- 남은 EBS (Elastic Block Store) 볼륨: 없음
+- Elastic IP (Elastic IP address): 없음
+- NAT Gateway (Network Address Translation Gateway): 없음
+- Load Balancer (로드 밸런서): 없음
+
+AWS Billing 화면에서는 월간 누계 비용 `US$0.11`이 표시되었습니다. 이 금액은 EC2를 종료하기 전에 사용한 시간에 이미 발생한 비용입니다. 종료 후에도 과거 사용 비용이 사라지지는 않으므로, 금액이 0이 아닌 것이 리소스 정리 실패를 의미하지는 않습니다.
+
+![정리 후 Billing 및 리소스 목록 증빙](evidence/billing-after-cleanup.png)
+
 ## 12. 트러블슈팅 기록
 
 ### 문제 1: SSH 접속 시간 초과
@@ -861,13 +876,13 @@ HTTPS 200 → 정상 포트폴리오
 - [x] 외부 접속 브라우저 증빙 사진 확보
 - [x] `docs/troubleshooting.md` 별도 파일 생성
 - [x] `docs/cleanup-checklist.md` 별도 파일 생성
-- [ ] 정리 후 Billing 화면 또는 리소스 목록 증빙 — 실제 정리 후 추가할 선택 증빙
+- [x] 정리 후 Billing 화면 또는 리소스 목록 증빙 — `evidence/billing-after-cleanup.png`
 
 ### 기술 요구사항
 
 - [x] 서울 리전 사용
-- [x] VPC 생성 — VPC 사용
-- [x] Public Subnet 생성 — 기본 Subnet 사용
+- [ ] 새 VPC 생성 — 기존 기본 VPC 사용
+- [ ] 새 Public Subnet 생성 — 기존 기본 Subnet 사용
 - [x] Internet Gateway 연결 확인
 - [x] `0.0.0.0/0 → Internet Gateway` 확인
 - [x] Public IP가 있는 EC2
@@ -877,7 +892,7 @@ HTTPS 200 → 정상 포트폴리오
 - [x] 외부 HTTP/HTTPS 접속
 - [x] HTTP 80 공개
 - [x] SSH 22 제한
-- [x] IAM 최소 권한 Role 사용
+- [ ] IAM (Identity and Access Management) 최소 권한 Role 사용 — `AccountFullAccessRole` 사용
 
 ### 보너스
 
@@ -890,9 +905,9 @@ HTTPS 200 → 정상 포트폴리오
 - [x] HTTPS 외부 접속
 - [x] HTTP→HTTPS 리다이렉트
 
-## 14. 아직 하지 않은 자원 정리
+## 14. 완료한 자원 정리와 남은 확인 사항
 
-현재 Docker 컨테이너와 EC2가 실행 중이므로 과금이 계속될 수 있습니다. 제출 증빙을 모두 저장한 뒤 다음 순서로 정리해야 합니다.
+EC2 종료와 리소스 목록 확인은 완료했습니다. 정리 명령은 다음과 같으며, 이미 실행한 결과는 위의 증빙 사진에 기록했습니다.
 
 ```bash
 sudo docker rm -f portfolio-3-2
@@ -923,11 +938,11 @@ aws ec2 wait instance-terminated \
 - 실수로 만든 NAT Gateway나 Load Balancer가 없는지
 - Billing Dashboard에 남은 과금 항목이 없는지
 
-주의: 위 정리 명령은 실제 AWS 자원을 삭제하거나 종료합니다. 제출 증빙을 저장한 뒤에만 실행해야 합니다.
+주의: 위 명령은 실제 AWS 자원을 종료하거나 삭제할 수 있으므로, 다음 실습에서 실행할 때는 증빙을 먼저 저장해야 합니다.
 
 ## 15. 최종 평가
 
-이번 작업은 “웹페이지를 EC2에 올리고 인터넷에서 접속”하는 핵심 목표와 Docker·HTTPS 보너스를 성공했습니다. 공식 문서 파일과 브라우저 증빙도 생성했습니다. 그러나 과제 원문을 엄격하게 평가하면 기존 기본 VPC·Subnet 사용, 최소 권한 IAM 미충족, 실제 자원 정리 미실행이 남아 있습니다.
+이번 작업은 “웹페이지를 EC2에 올리고 인터넷에서 접속”하는 핵심 목표와 Docker·HTTPS 보너스를 성공했습니다. 공식 문서 파일, 브라우저 증빙, 정리 후 Billing 증빙도 생성했습니다. 다만 과제 원문을 엄격하게 평가하면 기존 기본 VPC·Subnet 사용과 최소 권한 IAM 미충족은 남아 있습니다.
 
 따라서 현재 판정은 다음과 같습니다.
 
@@ -937,6 +952,6 @@ aws ec2 wait instance-terminated \
 Docker 보너스:        완료
 HTTPS 보너스:         완료
 공식 문서 제출물:    완료
-자원 정리 증빙:       정리 후 추가 필요
-과제 전체 엄격 준수:  완료
+자원 정리 증빙:       완료
+과제 전체 엄격 준수:  일부 조건 미충족
 ```
